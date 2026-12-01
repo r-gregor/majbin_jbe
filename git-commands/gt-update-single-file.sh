@@ -55,7 +55,7 @@ printf -- "%s\n%s\n%s\n" \
 	"[i] to:   ${DSTF}"
 read -r -p "[?] continue? (y/n) " ans1
 
-if [[ "${ans1}"  == "y" || "${ans1}"  == "Y" ]]; then
+if [[ "${ans1,,}"  == "y" ]]; then
 	printf "[+] "
 	cp -iv "${SRCF}" "${DSTF}"
 else

@@ -27,7 +27,7 @@ run_update_file() {
 		printf "[!] no such file on destination: %s\n" "${dst_f##*/}"
 		read -r -p "[?] continue (y/n)?" ans
 
-		if [[ "${ans}"  != "y" && "${ans}"  != "Y" ]]; then
+		if [[ "${ans,,}"  != "y" ]]; then
 			return
 		fi
 	fi
@@ -38,7 +38,7 @@ run_update_file() {
 		"[i] to:   ${dst_f}"
 	read -r -p "[?] continue? (y/n) " ans1
 
-	if [[ "${ans1}"  == "y" || "${ans1}"  == "Y" ]]; then
+	if [[ "${ans1,,}"  == "y" ]]; then
 		printf "[+] "
 		cp -iv "${src_f}" "${dst_f}"
 	else
@@ -77,7 +77,7 @@ for fjl1 in "${files_to_update[@]}"; do
 done
 read -r -p "[?] continue (y/n)? " ans0
 
-if [[ "${ans0}"  != "y" && "${ans0}"  != "Y" ]]; then
+if [[ "${ans0,,}"  != "y" ]]; then
 	printf "\n"
 	exit 1
 fi
