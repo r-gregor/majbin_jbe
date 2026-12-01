@@ -1,9 +1,8 @@
 #! /usr/bin/env bash
-# fname: ff-onetablink-launch.sh
-# descpt: open onetablinks in Firefox with fzf list from external file
-# 20261006 v7: add sellection counter 'num_selected'
-# 20261024 v8: substring pattern must be quoted: comparing strings with spaces
-# last: 20261024
+# fname: ff-onetablink-launch-from-stdin.sh
+# descpt: open onetablinks in Firefox with fzf list from STDIN
+# 20261201 v1
+# last: 20261201
 # ---
 
 # === GLOBALS ===
@@ -15,16 +14,33 @@ num_selected=0
 
 # === FUNCTIONS ===
 usage() {
-	printf "[!] usage: ff-onetablink-launch <filename>\n\n"
+	printf "[!] usage:\n"
+	printf "    cat <some_path>/*onetab*txt | ff-onetablink-launch-multiple-inputs\n\n"
 }
 
 FZFCMD() {
-	fzf -e --reverse --border=rounded
+	# fzf -e --reverse
+	fzf -e --reverse --height=50% --border=rounded
+}
+
+load_ff_onetablinks_data_from_stdin() {
+	while IFS= read -r LINE; do
+		if [ "${#LINE}" -lt 2 ]; then
+			continue
+		fi
+
+		converted_line="$(echo "$LINE" | sed -e 's/\([^ ]\+\) | \(.*\)/\1;\2/' -e 's/([[:digit:]]\+) //' -e '/\S/!d')"
+		url=${converted_line%%;*}
+		dscr=${converted_line#*;}
+
+		llist["${url}"]="${dscr}"
+	done
 }
 
 ff_onetablink_launch() {
 	selection=$( (for descrp in "${llist[@]}"; do echo "${descrp}"; done; echo '----'; echo 'Quit') | FZFCMD ) #v4
 
+	#v4
 	if [ "${selection}" == "" ]; then
 		printf "[!] nothing selected\n\n"
 		exit 0
@@ -46,36 +62,20 @@ ff_onetablink_launch() {
 	for URL in "${!llist[@]}"; do
 		if [[ "${llist["${URL}"]}" =~ "${selection}" ]]; then #v8
 			printf "[i] selected: %s\n" "${selection}" #v4
-			(nohup ${FFCMD} -- "${URL}" &) > /dev/null 2>&1
+			# cygstart "${FFCMD}" "${URL}"
+			(nohup ${FFCMD} "${URL}" &) > /dev/null 2>&1
 			((num_selected++))
 		fi
 	done
 }
 
 # === MAIN ===
-if [ $# -ne 1 ]; then
+if [ $# -eq 0 ] && [ -p /dev/stdin ]; then
+	load_ff_onetablinks_data_from_stdin
+else
 	usage
 	exit
-else
-	fjl="$1"
-	if [ ! -f "${fjl}" ]; then
-		printf "%s\n\n" "[e] No such file: ${fjl}"
-		exit
-	fi
 fi
-
-while IFS= read -r LINE; do
-	if [ "${#LINE}" -lt 2 ]; then
-		continue
-	fi
-
-	converted_line="$(echo "$LINE" | sed -e 's/\([^ ]\+\) | \(.*\)/\1;\2/' -e 's/([[:digit:]]\+) //' -e '/\S/!d')"
-	url=${converted_line%%;*}
-	dscr=${converted_line#*;}
-
-	llist["${url}"]="${dscr}"
-
-done < "${fjl}"
 
 while true; do
 	ff_onetablink_launch
