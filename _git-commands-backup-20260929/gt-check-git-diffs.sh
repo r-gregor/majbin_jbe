@@ -79,7 +79,7 @@ echo ""
 
 read -r -p "[?] [y/Y] to procede [Any other key to quit] " choice
 
-if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
+if [ "${choice,,}" = "y" ]; then
 	for FJL in "${fjls[@]}"; do
 		cp -irv "${FJL}" $(echo "${majfjls_dst}" | sed 's/\/$//')/$(echo "${FJL} "| sed "s:${majfjls_src}::" | sed "s:^/::")
 	done

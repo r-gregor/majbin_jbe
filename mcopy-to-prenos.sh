@@ -114,14 +114,14 @@ for DST in "${prns_dest[@]}"; do
 		if [ -d "${selection2}" ]; then
 			if [ -d "${UPDTDIR}/${selection2}" ]; then
 				read -r -p "[?] overwrite existing directory: update_${DST}/${selection2} (y/Y)? " ans
-				if [ "${ans}" == "y" ] || [ "${ans}" == "Y" ]; then
+				if [ "${ans,,}" == "y" ]; then
 					/usr/bin/cp -vr "${selection2}" "${UPDTDIR}"/
 				else
 					continue
 				fi
 			else
 				read -r -p "[?] copy directory ${selection2} into: update_${DST}/ (y/Y)? " ans
-				if [ "${ans}" == "y" ] || [ "${ans}" == "Y" ]; then
+				if [ "${ans,,}" == "y" ]; then
 					/usr/bin/cp -vr "${selection2}" "${UPDTDIR}"/
 				else
 					continue

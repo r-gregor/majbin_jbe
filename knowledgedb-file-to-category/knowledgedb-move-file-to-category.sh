@@ -43,7 +43,7 @@ done
 printf "[?] to .../%s (y/n)?  " "${CATEGORY}"
 read -r ans
 
-if [ "${ans}" == "y" ] || [ "${ans}" == "Y" ]; then
+if [ "${ans,,}" == "y" ]; then
 	# mv -iv ./"${fname}" "${DEST}/${CATEGORY}/"
 	for ((k=0; k<"${#fjls[@]}"; k++)); do
 		mv -iv ./"${fjls[k]}" "${DEST}/${CATEGORY}/"

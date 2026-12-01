@@ -44,7 +44,7 @@ done
 printf "[i] to .../%s (y/n)?  " "${CATEGORY}"
 read -r ans
 
-if [ "${ans}" == "y" ] || [ "${ans}" == "Y" ]; then
+if [ "${ans,,}" == "y" ]; then
 	for ((k=0; k<"${#fjls[@]}"; k++)); do
 		cp -iv ./"${fjls[k]}" "${DEST}/${CATEGORY}/"
 	done

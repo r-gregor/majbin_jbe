@@ -27,7 +27,7 @@ fb_files_list_update() {
 	for FFF in "${SRCDIR}"/messages/*; do
 		fb_url=$(grep '^https://www.facebook.com/share' "$FFF")
 		fb_url=$(echo ${fb_url// /})
-		if [ x"${fb_url}" == "x" ]; then
+		if [ "${fb_url}" == "" ]; then
 			continue
 		else
 			fb_fname="${FFF##*/}"
