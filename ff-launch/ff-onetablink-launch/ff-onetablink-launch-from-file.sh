@@ -39,7 +39,8 @@ load_ff_onetablinks_data_from_file() {
 }
 
 ff_onetablink_launch() {
-	selection=$( (for descrp in "${llist[@]}"; do echo "${descrp}"; done; echo '----'; echo 'Quit') | FZFCMD ) #v4
+	# selection=$( (for descrp in "${llist[@]}"; do echo "${descrp}"; done; echo '----'; echo 'Quit') | FZFCMD ) #v4
+	selection=$( (for descrp in "${llist[@]}"; do echo "${descrp}"; done | sort; echo '----'; echo 'Quit') | FZFCMD ) #v4
 
 	#v4
 	if [ "${selection}" == "" ]; then
